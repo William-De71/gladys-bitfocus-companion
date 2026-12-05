@@ -1,0 +1,1146 @@
+{
+  "manifest_version": 1,
+  "type": "device",
+  "name": "Bitfocus Companion",
+  "description": {
+    "en": "Stream Deck through Companion: buttons in Gladys, presses in scenes, states on the keys.",
+    "fr": "Stream Deck via Companion : boutons dans Gladys, appuis en scènes, états sur les touches.",
+    "de": "Stream Deck über Companion: Tasten in Gladys, Tastendrücke in Szenen, Zustände auf den Tasten.",
+    "es": "Stream Deck con Companion: botones en Gladys, pulsaciones en escenas, estados en las teclas."
+  },
+  "version": "0.1.0",
+  "docker_image": "ghcr.io/william-de71/gladys-bitfocus-companion:0.1.0",
+  "gladys_version": ">=5.3.0",
+  "categories": ["protocols", "multimedia"],
+  "keywords": [
+    "Stream Deck",
+    "Elgato",
+    "Companion",
+    "Bitfocus",
+    "Loupedeck",
+    "X-keys",
+    "macro pad",
+    "control surface",
+    "boutons",
+    "Tasten"
+  ],
+  "cover_image": "https://raw.githubusercontent.com/William-De71/gladys-bitfocus-companion/main/cover.jpg",
+  "transports": ["local"],
+  "network_discovery": [
+    {
+      "type": "mdns",
+      "service": "_comp-sat-tcp._tcp"
+    }
+  ],
+  "config_schema": [
+    {
+      "key": "intro",
+      "type": "section",
+      "label": {
+        "en": "Bitfocus Companion",
+        "fr": "Bitfocus Companion",
+        "de": "Bitfocus Companion",
+        "es": "Bitfocus Companion"
+      },
+      "description": {
+        "en": "Companion is the free software that drives Stream Decks and other button surfaces. Gladys talks to it on your local network: it follows the buttons you list below (presses, texts, images) through the Satellite API, and presses buttons or sets variables through the HTTP API. In Companion, turn on Settings → Protocols → Satellite → \"Enable Button Subscriptions API\" (off by default), or no press reaches Gladys.",
+        "fr": "Companion est le logiciel libre qui pilote les Stream Deck et autres surfaces à boutons. Gladys dialogue avec lui sur votre réseau local : il suit les boutons listés ci-dessous (appuis, textes, images) par l’API Satellite, et appuie sur des boutons ou règle des variables par l’API HTTP. Dans Companion, activez Settings → Protocols → Satellite → « Enable Button Subscriptions API » (désactivé par défaut), sinon aucun appui n’arrive à Gladys.",
+        "de": "Companion ist die freie Software, die Stream Decks und andere Tastenoberflächen steuert. Gladys spricht im lokalen Netzwerk mit ihr: Sie verfolgt die unten aufgeführten Tasten (Drücke, Texte, Bilder) über die Satellite-API und drückt Tasten oder setzt Variablen über die HTTP-API. Aktiviere in Companion Settings → Protocols → Satellite → „Enable Button Subscriptions API“ (standardmäßig aus), sonst erreicht kein Tastendruck Gladys.",
+        "es": "Companion es el software libre que controla los Stream Deck y otras superficies de botones. Gladys se comunica con él en su red local: sigue los botones indicados abajo (pulsaciones, textos, imágenes) mediante la API Satellite, y pulsa botones o ajusta variables mediante la API HTTP. En Companion, active Settings → Protocols → Satellite → «Enable Button Subscriptions API» (desactivado por defecto), o ninguna pulsación llegará a Gladys."
+      },
+      "links": [
+        {
+          "url": "https://bitfocus.io/companion",
+          "label": {
+            "en": "Bitfocus Companion",
+            "fr": "Bitfocus Companion",
+            "de": "Bitfocus Companion",
+            "es": "Bitfocus Companion"
+          }
+        },
+        {
+          "url": "https://github.com/William-De71/gladys-bitfocus-companion/blob/main/docs/en.md",
+          "label": {
+            "en": "Integration documentation",
+            "fr": "Documentation de l’intégration",
+            "de": "Dokumentation der Integration",
+            "es": "Documentación de la integración"
+          }
+        }
+      ]
+    },
+    {
+      "key": "host",
+      "type": "string",
+      "required": false,
+      "label": {
+        "en": "Companion address",
+        "fr": "Adresse de Companion",
+        "de": "Adresse von Companion",
+        "es": "Dirección de Companion"
+      },
+      "description": {
+        "en": "IP address or name of the computer running Companion. Empty: found on the network.",
+        "fr": "Adresse IP ou nom de l’ordinateur qui fait tourner Companion. Vide : trouvé sur le réseau.",
+        "de": "IP-Adresse oder Name des Rechners, auf dem Companion läuft. Leer: im Netzwerk gesucht.",
+        "es": "Dirección IP o nombre del ordenador que ejecuta Companion. Vacío: se busca en la red."
+      },
+      "placeholder": {
+        "en": "192.168.1.20",
+        "fr": "192.168.1.20",
+        "de": "192.168.1.20",
+        "es": "192.168.1.20"
+      }
+    },
+    {
+      "key": "discovery",
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "en": "Find Companion on the network",
+        "fr": "Trouver Companion sur le réseau",
+        "de": "Companion im Netzwerk finden",
+        "es": "Buscar Companion en la red"
+      },
+      "description": {
+        "en": "When the address is empty, Gladys looks for Companion (mDNS) at start-up and at each scan.",
+        "fr": "Si l’adresse est vide, Gladys cherche Companion (mDNS) au démarrage et à chaque recherche.",
+        "de": "Ist die Adresse leer, sucht Gladys Companion (mDNS) beim Start und bei jeder Suche.",
+        "es": "Si la dirección está vacía, Gladys busca Companion (mDNS) al arrancar y en cada búsqueda."
+      }
+    },
+    {
+      "key": "http_port",
+      "type": "number",
+      "default": 8000,
+      "min": 1,
+      "max": 65535,
+      "label": {
+        "en": "Web interface port",
+        "fr": "Port de l’interface web",
+        "de": "Port der Weboberfläche",
+        "es": "Puerto de la interfaz web"
+      },
+      "description": {
+        "en": "The port of the Companion web page and of its HTTP API (8000 by default).",
+        "fr": "Le port de la page web de Companion et de son API HTTP (8000 par défaut).",
+        "de": "Der Port der Webseite von Companion und ihrer HTTP-API (standardmäßig 8000).",
+        "es": "El puerto de la página web de Companion y de su API HTTP (8000 por defecto)."
+      }
+    },
+    {
+      "key": "satellite_port",
+      "type": "number",
+      "default": 16622,
+      "min": 1,
+      "max": 65535,
+      "label": {
+        "en": "Satellite port",
+        "fr": "Port Satellite",
+        "de": "Satellite-Port",
+        "es": "Puerto Satellite"
+      },
+      "description": {
+        "en": "The Satellite TCP port of Companion (16622, fixed in Companion).",
+        "fr": "Le port TCP Satellite de Companion (16622, fixe dans Companion).",
+        "de": "Der Satellite-TCP-Port von Companion (16622, in Companion fest).",
+        "es": "El puerto TCP Satellite de Companion (16622, fijo en Companion)."
+      }
+    },
+    {
+      "key": "buttons_section",
+      "type": "section",
+      "label": {
+        "en": "Buttons to follow",
+        "fr": "Boutons à suivre",
+        "de": "Verfolgte Tasten",
+        "es": "Botones que seguir"
+      },
+      "description": {
+        "en": "A button is written page/row/column, as in Companion: the page from 1, the row and the column from 0 (1/0/0 is the top-left key of page 1). A range covers several: 1/0/0-7 is the first row of page 1, 2/0-3/0-7 the whole page 2 of a Stream Deck XL. Up to 64 buttons; each becomes a device on the Discovery screen.",
+        "fr": "Un bouton s’écrit page/rangée/colonne, comme dans Companion : la page à partir de 1, la rangée et la colonne à partir de 0 (1/0/0 est la touche en haut à gauche de la page 1). Une plage en couvre plusieurs : 1/0/0-7 est la première rangée de la page 1, 2/0-3/0-7 toute la page 2 d’un Stream Deck XL. Jusqu’à 64 boutons ; chacun devient un appareil dans la découverte.",
+        "de": "Eine Taste wird Seite/Reihe/Spalte geschrieben, wie in Companion: die Seite ab 1, Reihe und Spalte ab 0 (1/0/0 ist die Taste oben links auf Seite 1). Ein Bereich deckt mehrere ab: 1/0/0-7 ist die erste Reihe von Seite 1, 2/0-3/0-7 die ganze Seite 2 eines Stream Deck XL. Bis zu 64 Tasten; jede wird ein Gerät in der Gerätesuche.",
+        "es": "Un botón se escribe página/fila/columna, como en Companion: la página desde 1, la fila y la columna desde 0 (1/0/0 es la tecla de arriba a la izquierda de la página 1). Un rango cubre varios: 1/0/0-7 es la primera fila de la página 1, 2/0-3/0-7 toda la página 2 de un Stream Deck XL. Hasta 64 botones; cada uno se convierte en un dispositivo en la búsqueda."
+      }
+    },
+    {
+      "key": "buttons",
+      "type": "string",
+      "required": false,
+      "label": {
+        "en": "Buttons to follow",
+        "fr": "Boutons à suivre",
+        "de": "Verfolgte Tasten",
+        "es": "Botones que seguir"
+      },
+      "description": {
+        "en": "Separated by commas.",
+        "fr": "Séparés par des virgules.",
+        "de": "Durch Kommas getrennt.",
+        "es": "Separados por comas."
+      },
+      "placeholder": {
+        "en": "1/0/0-7, 1/1/0",
+        "fr": "1/0/0-7, 1/1/0",
+        "de": "1/0/0-7, 1/1/0",
+        "es": "1/0/0-7, 1/1/0"
+      }
+    },
+    {
+      "key": "long_press_ms",
+      "type": "number",
+      "default": 600,
+      "min": 200,
+      "max": 10000,
+      "label": {
+        "en": "Long press from (ms)",
+        "fr": "Appui long à partir de (ms)",
+        "de": "Langer Druck ab (ms)",
+        "es": "Pulsación larga desde (ms)"
+      },
+      "description": {
+        "en": "A press held at least this long is a long press for the scenes.",
+        "fr": "Un appui tenu au moins ce temps est un appui long pour les scènes.",
+        "de": "Ein mindestens so lange gehaltener Druck ist für Szenen ein langer Druck.",
+        "es": "Una pulsación mantenida al menos este tiempo es larga para las escenas."
+      }
+    },
+    {
+      "key": "surfaces_section",
+      "type": "section",
+      "label": {
+        "en": "Surfaces (optional)",
+        "fr": "Surfaces (facultatif)",
+        "de": "Oberflächen (optional)",
+        "es": "Superficies (opcional)"
+      },
+      "description": {
+        "en": "To see each Stream Deck as a device (brightness, page shown) and dim it from Gladys, Companion 5.1 or later is needed: turn on Settings → Protocols → REST API, add an API key with the \"write\" scope and paste it below.",
+        "fr": "Pour voir chaque Stream Deck comme un appareil (luminosité, page affichée) et le tamiser depuis Gladys, il faut Companion 5.1 ou plus : activez Settings → Protocols → REST API, ajoutez une clé d’API avec la portée « write » et collez-la ci-dessous.",
+        "de": "Um jedes Stream Deck als Gerät zu sehen (Helligkeit, angezeigte Seite) und es aus Gladys zu dimmen, braucht es Companion 5.1 oder neuer: Aktiviere Settings → Protocols → REST API, lege einen API-Schlüssel mit dem Scope „write“ an und füge ihn unten ein.",
+        "es": "Para ver cada Stream Deck como un dispositivo (brillo, página mostrada) y atenuarlo desde Gladys, se necesita Companion 5.1 o posterior: active Settings → Protocols → REST API, añada una clave de API con el alcance «write» y péguela abajo."
+      }
+    },
+    {
+      "key": "api_token",
+      "type": "secret",
+      "required": false,
+      "label": {
+        "en": "REST API key",
+        "fr": "Clé de l’API REST",
+        "de": "REST-API-Schlüssel",
+        "es": "Clave de la API REST"
+      },
+      "description": {
+        "en": "Starts with cpn_. Empty: no surface devices.",
+        "fr": "Commence par cpn_. Vide : pas d’appareil surface.",
+        "de": "Beginnt mit cpn_. Leer: keine Oberflächen-Geräte.",
+        "es": "Empieza por cpn_. Vacío: sin dispositivos de superficie."
+      }
+    },
+    {
+      "key": "language",
+      "type": "select",
+      "default": "auto",
+      "label": {
+        "en": "Language of the texts",
+        "fr": "Langue des textes",
+        "de": "Sprache der Texte",
+        "es": "Idioma de los textos"
+      },
+      "description": {
+        "en": "Device names and the texts given to scenes. Automatic: the language of the last widget shown.",
+        "fr": "Noms des appareils et textes transmis aux scènes. Automatique : la langue du dernier widget affiché.",
+        "de": "Gerätenamen und an Szenen übergebene Texte. Automatisch: die Sprache des zuletzt angezeigten Widgets.",
+        "es": "Nombres de los dispositivos y textos pasados a las escenas. Automático: el idioma del último widget mostrado."
+      },
+      "options": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Automatic",
+            "fr": "Automatique",
+            "de": "Automatisch",
+            "es": "Automático"
+          }
+        },
+        {
+          "value": "en",
+          "label": {
+            "en": "English",
+            "fr": "English",
+            "de": "English",
+            "es": "English"
+          }
+        },
+        {
+          "value": "fr",
+          "label": {
+            "en": "Français",
+            "fr": "Français",
+            "de": "Français",
+            "es": "Français"
+          }
+        },
+        {
+          "value": "de",
+          "label": {
+            "en": "Deutsch",
+            "fr": "Deutsch",
+            "de": "Deutsch",
+            "es": "Deutsch"
+          }
+        },
+        {
+          "value": "es",
+          "label": {
+            "en": "Español",
+            "fr": "Español",
+            "de": "Español",
+            "es": "Español"
+          }
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "key": "test_connection",
+      "timeout_seconds": 30,
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "description": {
+        "en": "Checks both APIs of Companion, the buttons followed and the surfaces.",
+        "fr": "Vérifie les deux API de Companion, les boutons suivis et les surfaces.",
+        "de": "Prüft beide APIs von Companion, die verfolgten Tasten und die Oberflächen.",
+        "es": "Comprueba las dos API de Companion, los botones seguidos y las superficies."
+      }
+    }
+  ],
+  "widgets": [
+    {
+      "key": "page",
+      "icon": "grid",
+      "label": {
+        "en": "Companion page",
+        "fr": "Page Companion",
+        "de": "Companion-Seite",
+        "es": "Página Companion"
+      },
+      "description": {
+        "en": "The buttons of a page as Companion draws them, live, and buttons to press them.",
+        "fr": "Les boutons d’une page tels que Companion les dessine, en direct, et des boutons pour appuyer.",
+        "de": "Die Tasten einer Seite, wie Companion sie zeichnet, live, und Knöpfe zum Drücken.",
+        "es": "Los botones de una página tal como Companion los dibuja, en directo, y botones para pulsarlos."
+      },
+      "settings": [
+        {
+          "key": "page",
+          "type": "number",
+          "default": 1,
+          "min": 1,
+          "max": 999,
+          "label": {
+            "en": "Page",
+            "fr": "Page",
+            "de": "Seite",
+            "es": "Página"
+          },
+          "description": {
+            "en": "Only the buttons followed on that page are drawn.",
+            "fr": "Seuls les boutons suivis de cette page sont dessinés.",
+            "de": "Nur die verfolgten Tasten dieser Seite werden gezeichnet.",
+            "es": "Solo se dibujan los botones seguidos de esa página."
+          }
+        },
+        {
+          "key": "button_1",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Button 1 to press",
+            "fr": "Bouton 1 à presser",
+            "de": "Taste 1 zum Drücken",
+            "es": "Botón 1 que pulsar"
+          }
+        },
+        {
+          "key": "button_2",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Button 2 to press",
+            "fr": "Bouton 2 à presser",
+            "de": "Taste 2 zum Drücken",
+            "es": "Botón 2 que pulsar"
+          }
+        },
+        {
+          "key": "button_3",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Button 3 to press",
+            "fr": "Bouton 3 à presser",
+            "de": "Taste 3 zum Drücken",
+            "es": "Botón 3 que pulsar"
+          }
+        },
+        {
+          "key": "button_4",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Button 4 to press",
+            "fr": "Bouton 4 à presser",
+            "de": "Taste 4 zum Drücken",
+            "es": "Botón 4 que pulsar"
+          }
+        }
+      ],
+      "action_timeout_seconds": 15
+    }
+  ],
+  "scene_triggers": [
+    {
+      "key": "button_pressed",
+      "label": {
+        "en": "Companion: button pressed",
+        "fr": "Companion : bouton enfoncé",
+        "de": "Companion: Taste gedrückt",
+        "es": "Companion: botón pulsado"
+      },
+      "description": {
+        "en": "A followed button goes down, on a Stream Deck or any surface (at once, before it is released).",
+        "fr": "Un bouton suivi est enfoncé, sur un Stream Deck ou toute surface (aussitôt, avant d’être relâché).",
+        "de": "Eine verfolgte Taste wird gedrückt, auf einem Stream Deck oder einer anderen Oberfläche (sofort, vor dem Loslassen).",
+        "es": "Un botón seguido se pulsa, en un Stream Deck o cualquier superficie (al instante, antes de soltarlo)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Button",
+            "fr": "Bouton",
+            "de": "Taste",
+            "es": "Botón"
+          },
+          "description": {
+            "en": "Leave empty for any button.",
+            "fr": "Laissez vide pour tout bouton.",
+            "de": "Leer lassen für jede Taste.",
+            "es": "Déjelo vacío para cualquier botón."
+          }
+        },
+        {
+          "key": "location",
+          "type": "string",
+          "required": false,
+          "label": {
+            "en": "Or its location",
+            "fr": "Ou son emplacement",
+            "de": "Oder ihre Position",
+            "es": "O su ubicación"
+          },
+          "description": {
+            "en": "page/row/column, as in Companion. Empty: any.",
+            "fr": "page/rangée/colonne, comme dans Companion. Vide : tous.",
+            "de": "Seite/Reihe/Spalte, wie in Companion. Leer: alle.",
+            "es": "página/fila/columna, como en Companion. Vacío: todos."
+          },
+          "placeholder": {
+            "en": "1/0/3",
+            "fr": "1/0/3",
+            "de": "1/0/3",
+            "es": "1/0/3"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        },
+        {
+          "key": "location",
+          "type": "string",
+          "label": {
+            "en": "Location (page/row/column)",
+            "fr": "Emplacement (page/rangée/colonne)",
+            "de": "Position (Seite/Reihe/Spalte)",
+            "es": "Ubicación (página/fila/columna)"
+          }
+        },
+        {
+          "key": "page",
+          "type": "number",
+          "label": {
+            "en": "Page",
+            "fr": "Page",
+            "de": "Seite",
+            "es": "Página"
+          }
+        },
+        {
+          "key": "row",
+          "type": "number",
+          "label": {
+            "en": "Row",
+            "fr": "Rangée",
+            "de": "Reihe",
+            "es": "Fila"
+          }
+        },
+        {
+          "key": "column",
+          "type": "number",
+          "label": {
+            "en": "Column",
+            "fr": "Colonne",
+            "de": "Spalte",
+            "es": "Columna"
+          }
+        },
+        {
+          "key": "text",
+          "type": "string",
+          "label": {
+            "en": "Text of the button",
+            "fr": "Texte du bouton",
+            "de": "Text der Taste",
+            "es": "Texto del botón"
+          }
+        }
+      ]
+    },
+    {
+      "key": "button_released",
+      "label": {
+        "en": "Companion: short or long press",
+        "fr": "Companion : appui court ou long",
+        "de": "Companion: kurzer oder langer Druck",
+        "es": "Companion: pulsación corta o larga"
+      },
+      "description": {
+        "en": "A followed button is released: a short or a long press, and how long it was held.",
+        "fr": "Un bouton suivi est relâché : appui court ou long, et sa durée.",
+        "de": "Eine verfolgte Taste wird losgelassen: kurzer oder langer Druck und seine Dauer.",
+        "es": "Un botón seguido se suelta: pulsación corta o larga, y su duración."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Button",
+            "fr": "Bouton",
+            "de": "Taste",
+            "es": "Botón"
+          },
+          "description": {
+            "en": "Leave empty for any button.",
+            "fr": "Laissez vide pour tout bouton.",
+            "de": "Leer lassen für jede Taste.",
+            "es": "Déjelo vacío para cualquier botón."
+          }
+        },
+        {
+          "key": "location",
+          "type": "string",
+          "required": false,
+          "label": {
+            "en": "Or its location",
+            "fr": "Ou son emplacement",
+            "de": "Oder ihre Position",
+            "es": "O su ubicación"
+          },
+          "description": {
+            "en": "page/row/column, as in Companion. Empty: any.",
+            "fr": "page/rangée/colonne, comme dans Companion. Vide : tous.",
+            "de": "Seite/Reihe/Spalte, wie in Companion. Leer: alle.",
+            "es": "página/fila/columna, como en Companion. Vacío: todos."
+          },
+          "placeholder": {
+            "en": "1/0/3",
+            "fr": "1/0/3",
+            "de": "1/0/3",
+            "es": "1/0/3"
+          }
+        },
+        {
+          "key": "press_type",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "Press",
+            "fr": "Appui",
+            "de": "Druck",
+            "es": "Pulsación"
+          },
+          "description": {
+            "en": "Leave empty for both.",
+            "fr": "Laissez vide pour les deux.",
+            "de": "Leer lassen für beide.",
+            "es": "Déjelo vacío para ambas."
+          },
+          "options": [
+            {
+              "value": "short",
+              "label": {
+                "en": "Short",
+                "fr": "Court",
+                "de": "Kurz",
+                "es": "Corta"
+              }
+            },
+            {
+              "value": "long",
+              "label": {
+                "en": "Long",
+                "fr": "Long",
+                "de": "Lang",
+                "es": "Larga"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "device",
+          "type": "string",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        },
+        {
+          "key": "location",
+          "type": "string",
+          "label": {
+            "en": "Location (page/row/column)",
+            "fr": "Emplacement (page/rangée/colonne)",
+            "de": "Position (Seite/Reihe/Spalte)",
+            "es": "Ubicación (página/fila/columna)"
+          }
+        },
+        {
+          "key": "page",
+          "type": "number",
+          "label": {
+            "en": "Page",
+            "fr": "Page",
+            "de": "Seite",
+            "es": "Página"
+          }
+        },
+        {
+          "key": "row",
+          "type": "number",
+          "label": {
+            "en": "Row",
+            "fr": "Rangée",
+            "de": "Reihe",
+            "es": "Fila"
+          }
+        },
+        {
+          "key": "column",
+          "type": "number",
+          "label": {
+            "en": "Column",
+            "fr": "Colonne",
+            "de": "Spalte",
+            "es": "Columna"
+          }
+        },
+        {
+          "key": "text",
+          "type": "string",
+          "label": {
+            "en": "Text of the button",
+            "fr": "Texte du bouton",
+            "de": "Text der Taste",
+            "es": "Texto del botón"
+          }
+        },
+        {
+          "key": "press_type",
+          "type": "string",
+          "label": {
+            "en": "Press (short or long)",
+            "fr": "Appui (short ou long)",
+            "de": "Druck (short oder long)",
+            "es": "Pulsación (short o long)"
+          }
+        },
+        {
+          "key": "held_ms",
+          "type": "number",
+          "label": {
+            "en": "Held for (ms)",
+            "fr": "Tenu pendant (ms)",
+            "de": "Gehalten für (ms)",
+            "es": "Mantenido (ms)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "connection_changed",
+      "label": {
+        "en": "Companion: connection lost or back",
+        "fr": "Companion : connexion perdue ou rétablie",
+        "de": "Companion: Verbindung verloren oder zurück",
+        "es": "Companion: conexión perdida o recuperada"
+      },
+      "description": {
+        "en": "Companion stops answering for 30 seconds (closed, computer off) or answers again.",
+        "fr": "Companion ne répond plus depuis 30 secondes (fermé, ordinateur éteint) ou répond de nouveau.",
+        "de": "Companion antwortet seit 30 Sekunden nicht mehr (beendet, Rechner aus) oder antwortet wieder.",
+        "es": "Companion deja de responder durante 30 segundos (cerrado, ordenador apagado) o vuelve a responder."
+      },
+      "fields": [
+        {
+          "key": "state",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "Connection",
+            "fr": "Connexion",
+            "de": "Verbindung",
+            "es": "Conexión"
+          },
+          "description": {
+            "en": "Leave empty for both.",
+            "fr": "Laissez vide pour les deux.",
+            "de": "Leer lassen für beide.",
+            "es": "Déjelo vacío para ambos."
+          },
+          "options": [
+            {
+              "value": "lost",
+              "label": {
+                "en": "Lost",
+                "fr": "Perdue",
+                "de": "Verloren",
+                "es": "Perdida"
+              }
+            },
+            {
+              "value": "back",
+              "label": {
+                "en": "Back",
+                "fr": "Rétablie",
+                "de": "Zurück",
+                "es": "Recuperada"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "Connection (lost or back)",
+            "fr": "Connexion (lost ou back)",
+            "de": "Verbindung (lost oder back)",
+            "es": "Conexión (lost o back)"
+          }
+        },
+        {
+          "key": "address",
+          "type": "string",
+          "label": {
+            "en": "Address",
+            "fr": "Adresse",
+            "de": "Adresse",
+            "es": "Dirección"
+          }
+        },
+        {
+          "key": "version",
+          "type": "string",
+          "label": {
+            "en": "Companion version",
+            "fr": "Version de Companion",
+            "de": "Companion-Version",
+            "es": "Versión de Companion"
+          }
+        },
+        {
+          "key": "error",
+          "type": "string",
+          "label": {
+            "en": "Error",
+            "fr": "Erreur",
+            "de": "Fehler",
+            "es": "Error"
+          }
+        }
+      ]
+    }
+  ],
+  "scene_actions": [
+    {
+      "key": "press_button",
+      "timeout_seconds": 15,
+      "label": {
+        "en": "Companion: press a button",
+        "fr": "Companion : appuyer sur un bouton",
+        "de": "Companion: Taste drücken",
+        "es": "Companion: pulsar un botón"
+      },
+      "description": {
+        "en": "Runs the actions of a button, as if pressed on the Stream Deck. Hold and release run its down and up actions apart.",
+        "fr": "Exécute les actions d’un bouton, comme un appui sur le Stream Deck. Enfoncer et relâcher lancent ses actions d’appui et de relâchement séparément.",
+        "de": "Führt die Aktionen einer Taste aus, wie ein Druck auf dem Stream Deck. Halten und Loslassen führen ihre Druck- und Loslass-Aktionen getrennt aus.",
+        "es": "Ejecuta las acciones de un botón, como una pulsación en el Stream Deck. Mantener y soltar ejecutan por separado sus acciones de pulsación y de soltar."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Button",
+            "fr": "Bouton",
+            "de": "Taste",
+            "es": "Botón"
+          },
+          "description": {
+            "en": "A button created in Gladys, or type its location below.",
+            "fr": "Un bouton créé dans Gladys, ou saisissez son emplacement ci-dessous.",
+            "de": "Eine in Gladys angelegte Taste, oder gib unten ihre Position ein.",
+            "es": "Un botón creado en Gladys, o escriba su ubicación abajo."
+          }
+        },
+        {
+          "key": "location",
+          "type": "string",
+          "required": false,
+          "label": {
+            "en": "Or its location",
+            "fr": "Ou son emplacement",
+            "de": "Oder ihre Position",
+            "es": "O su ubicación"
+          },
+          "description": {
+            "en": "page/row/column, as in Companion: any button, followed or not.",
+            "fr": "page/rangée/colonne, comme dans Companion : n’importe quel bouton, suivi ou non.",
+            "de": "Seite/Reihe/Spalte, wie in Companion: jede Taste, verfolgt oder nicht.",
+            "es": "página/fila/columna, como en Companion: cualquier botón, seguido o no."
+          },
+          "placeholder": {
+            "en": "1/0/3",
+            "fr": "1/0/3",
+            "de": "1/0/3",
+            "es": "1/0/3"
+          }
+        },
+        {
+          "key": "mode",
+          "type": "select",
+          "required": false,
+          "default": "press",
+          "label": {
+            "en": "Action",
+            "fr": "Action",
+            "de": "Aktion",
+            "es": "Acción"
+          },
+          "options": [
+            {
+              "value": "press",
+              "label": {
+                "en": "Press and release",
+                "fr": "Appuyer et relâcher",
+                "de": "Drücken und loslassen",
+                "es": "Pulsar y soltar"
+              }
+            },
+            {
+              "value": "down",
+              "label": {
+                "en": "Hold down",
+                "fr": "Enfoncer (maintenir)",
+                "de": "Gedrückt halten",
+                "es": "Mantener pulsado"
+              }
+            },
+            {
+              "value": "up",
+              "label": {
+                "en": "Release",
+                "fr": "Relâcher",
+                "de": "Loslassen",
+                "es": "Soltar"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "set_variable",
+      "timeout_seconds": 15,
+      "label": {
+        "en": "Companion: set a variable",
+        "fr": "Companion : définir une variable",
+        "de": "Companion: Variable setzen",
+        "es": "Companion: definir una variable"
+      },
+      "description": {
+        "en": "Sets a custom variable of Companion: show a temperature or a state on a key with $(custom:name) in its text.",
+        "fr": "Définit une variable personnalisée de Companion : affichez une température ou un état sur une touche avec $(custom:nom) dans son texte.",
+        "de": "Setzt eine benutzerdefinierte Variable von Companion: Zeige eine Temperatur oder einen Zustand auf einer Taste mit $(custom:name) im Text.",
+        "es": "Define una variable personalizada de Companion: muestre una temperatura o un estado en una tecla con $(custom:nombre) en su texto."
+      },
+      "fields": [
+        {
+          "key": "name",
+          "type": "string",
+          "required": true,
+          "label": {
+            "en": "Variable",
+            "fr": "Variable",
+            "de": "Variable",
+            "es": "Variable"
+          },
+          "description": {
+            "en": "Its name, created first in Companion (Variables → Custom variables).",
+            "fr": "Son nom, créée d’abord dans Companion (Variables → Custom variables).",
+            "de": "Ihr Name, zuerst in Companion angelegt (Variables → Custom variables).",
+            "es": "Su nombre, creada antes en Companion (Variables → Custom variables)."
+          },
+          "placeholder": {
+            "en": "living_room_temp",
+            "fr": "temp_salon",
+            "de": "temp_wohnzimmer",
+            "es": "temp_salon"
+          }
+        },
+        {
+          "key": "value",
+          "type": "string",
+          "required": false,
+          "label": {
+            "en": "Value",
+            "fr": "Valeur",
+            "de": "Wert",
+            "es": "Valor"
+          },
+          "description": {
+            "en": "Scene variables are allowed.",
+            "fr": "Les variables de scène sont acceptées.",
+            "de": "Szenenvariablen sind erlaubt.",
+            "es": "Se admiten variables de escena."
+          }
+        }
+      ]
+    },
+    {
+      "key": "read_variable",
+      "timeout_seconds": 15,
+      "label": {
+        "en": "Companion: read a variable",
+        "fr": "Companion : lire une variable",
+        "de": "Companion: Variable lesen",
+        "es": "Companion: leer una variable"
+      },
+      "description": {
+        "en": "Reads a variable of Companion: custom:name, or the one of a connection, like obs:recording.",
+        "fr": "Lit une variable de Companion : custom:nom, ou celle d’une connexion, comme obs:recording.",
+        "de": "Liest eine Variable von Companion: custom:name oder die einer Verbindung, etwa obs:recording.",
+        "es": "Lee una variable de Companion: custom:nombre, o la de una conexión, como obs:recording."
+      },
+      "fields": [
+        {
+          "key": "name",
+          "type": "string",
+          "required": true,
+          "label": {
+            "en": "Variable",
+            "fr": "Variable",
+            "de": "Variable",
+            "es": "Variable"
+          },
+          "placeholder": {
+            "en": "internal:time_hms",
+            "fr": "internal:time_hms",
+            "de": "internal:time_hms",
+            "es": "internal:time_hms"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "key": "found",
+          "type": "boolean",
+          "label": {
+            "en": "Found",
+            "fr": "Trouvée",
+            "de": "Gefunden",
+            "es": "Encontrada"
+          }
+        },
+        {
+          "key": "value",
+          "type": "string",
+          "label": {
+            "en": "Value",
+            "fr": "Valeur",
+            "de": "Wert",
+            "es": "Valor"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_button_style",
+      "timeout_seconds": 15,
+      "label": {
+        "en": "Companion: change a button",
+        "fr": "Companion : modifier un bouton",
+        "de": "Companion: Taste ändern",
+        "es": "Companion: cambiar un botón"
+      },
+      "description": {
+        "en": "Changes the text and colors of a button. On Companion 5, turn on \"Allow API to modify style\" in the options of that button.",
+        "fr": "Change le texte et les couleurs d’un bouton. Sous Companion 5, activez « Allow API to modify style » dans les options de ce bouton.",
+        "de": "Ändert Text und Farben einer Taste. In Companion 5 „Allow API to modify style“ in den Optionen dieser Taste aktivieren.",
+        "es": "Cambia el texto y los colores de un botón. En Companion 5, active «Allow API to modify style» en las opciones de ese botón."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Button",
+            "fr": "Bouton",
+            "de": "Taste",
+            "es": "Botón"
+          },
+          "description": {
+            "en": "A button created in Gladys, or type its location below.",
+            "fr": "Un bouton créé dans Gladys, ou saisissez son emplacement ci-dessous.",
+            "de": "Eine in Gladys angelegte Taste, oder gib unten ihre Position ein.",
+            "es": "Un botón creado en Gladys, o escriba su ubicación abajo."
+          }
+        },
+        {
+          "key": "location",
+          "type": "string",
+          "required": false,
+          "label": {
+            "en": "Or its location",
+            "fr": "Ou son emplacement",
+            "de": "Oder ihre Position",
+            "es": "O su ubicación"
+          },
+          "description": {
+            "en": "page/row/column, as in Companion: any button, followed or not.",
+            "fr": "page/rangée/colonne, comme dans Companion : n’importe quel bouton, suivi ou non.",
+            "de": "Seite/Reihe/Spalte, wie in Companion: jede Taste, verfolgt oder nicht.",
+            "es": "página/fila/columna, como en Companion: cualquier botón, seguido o no."
+          },
+          "placeholder": {
+            "en": "1/0/3",
+            "fr": "1/0/3",
+            "de": "1/0/3",
+            "es": "1/0/3"
+          }
+        },
+        {
+          "key": "text",
+          "type": "string",
+          "required": false,
+          "label": {
+            "en": "Text",
+            "fr": "Texte",
+            "de": "Text",
+            "es": "Texto"
+          },
+          "description": {
+            "en": "Empty: unchanged. Scene variables are allowed.",
+            "fr": "Vide : inchangé. Les variables de scène sont acceptées.",
+            "de": "Leer: unverändert. Szenenvariablen sind erlaubt.",
+            "es": "Vacío: sin cambios. Se admiten variables de escena."
+          }
+        },
+        {
+          "key": "background",
+          "type": "string",
+          "required": false,
+          "label": {
+            "en": "Background color",
+            "fr": "Couleur de fond",
+            "de": "Hintergrundfarbe",
+            "es": "Color de fondo"
+          },
+          "description": {
+            "en": "#rrggbb. Empty: unchanged.",
+            "fr": "#rrggbb. Vide : inchangée.",
+            "de": "#rrggbb. Leer: unverändert.",
+            "es": "#rrggbb. Vacío: sin cambios."
+          },
+          "placeholder": {
+            "en": "#ff8800",
+            "fr": "#ff8800",
+            "de": "#ff8800",
+            "es": "#ff8800"
+          }
+        },
+        {
+          "key": "text_color",
+          "type": "string",
+          "required": false,
+          "label": {
+            "en": "Text color",
+            "fr": "Couleur du texte",
+            "de": "Textfarbe",
+            "es": "Color del texto"
+          },
+          "description": {
+            "en": "#rrggbb. Empty: unchanged.",
+            "fr": "#rrggbb. Vide : inchangée.",
+            "de": "#rrggbb. Leer: unverändert.",
+            "es": "#rrggbb. Vacío: sin cambios."
+          },
+          "placeholder": {
+            "en": "#ffffff",
+            "fr": "#ffffff",
+            "de": "#ffffff",
+            "es": "#ffffff"
+          }
+        }
+      ]
+    }
+  ]
+}

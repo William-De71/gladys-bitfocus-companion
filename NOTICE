@@ -1,0 +1,23 @@
+Gladys Bitfocus Companion integration
+Copyright 2026 William Deren
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It talks to the Bitfocus Companion software of the user's own network, and
+through it to the control surfaces Companion drives (Elgato Stream Deck and
+others). Bitfocus Companion is a product of Bitfocus AS; Stream Deck is a
+trademark of Corsair Memory, Inc. (Elgato). This integration is not affiliated
+with nor endorsed by Bitfocus or Elgato.
+
+Protocol knowledge
+------------------
+The HTTP remote control API, the REST API v2 and the Satellite protocol come
+from the documentation and the source code of Bitfocus Companion
+(https://github.com/bitfocus/companion, MIT license): docs/user-guide/
+5_remote-control, companion/lib/Service/HttpApi.ts and
+companion/lib/Service/Satellite/. Only facts about the protocols were taken;
+no code was copied from anywhere.
+
+Third-party runtime dependency
+------------------------------
+None besides @gladysassistant/integration-sdk (Apache-2.0).

@@ -1,0 +1,325 @@
+{
+  "devices": {
+    "button": {
+      "external_id": "ext:test-integration:button:p1-r0-c3",
+      "should_poll": false,
+      "params": ["COMPANION_LOCATION"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:button:p1-r0-c3:press",
+          "category": "button",
+          "type": "push",
+          "min": 0,
+          "max": 1,
+          "read_only": false,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:button:p1-r0-c3:action",
+          "category": "button",
+          "type": "click",
+          "min": 0,
+          "max": 50,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:button:p1-r0-c3:text",
+          "category": "text",
+          "type": "text",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        }
+      ]
+    },
+    "surface": {
+      "external_id": "ext:test-integration:surface:streamdeck-AL12K1A01234",
+      "should_poll": false,
+      "params": ["COMPANION_SURFACE_ID"],
+      "features": [
+        {
+          "external_id": "ext:test-integration:surface:streamdeck-AL12K1A01234:brightness",
+          "category": "switch",
+          "type": "dimmer",
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "read_only": false,
+          "has_feedback": true,
+          "supported_options": []
+        },
+        {
+          "external_id": "ext:test-integration:surface:streamdeck-AL12K1A01234:page",
+          "category": "text",
+          "type": "text",
+          "min": 0,
+          "max": 0,
+          "read_only": true,
+          "has_feedback": false,
+          "supported_options": []
+        }
+      ]
+    }
+  },
+  "manifest": {
+    "config_schema": [
+      {
+        "key": "intro",
+        "type": "section"
+      },
+      {
+        "key": "host",
+        "type": "string"
+      },
+      {
+        "key": "discovery",
+        "type": "boolean"
+      },
+      {
+        "key": "http_port",
+        "type": "number"
+      },
+      {
+        "key": "satellite_port",
+        "type": "number"
+      },
+      {
+        "key": "buttons_section",
+        "type": "section"
+      },
+      {
+        "key": "buttons",
+        "type": "string"
+      },
+      {
+        "key": "long_press_ms",
+        "type": "number"
+      },
+      {
+        "key": "surfaces_section",
+        "type": "section"
+      },
+      {
+        "key": "api_token",
+        "type": "secret"
+      },
+      {
+        "key": "language",
+        "type": "select"
+      }
+    ],
+    "config_options": {
+      "language": ["auto", "en", "fr", "de", "es"]
+    },
+    "actions": ["test_connection"],
+    "widgets": [
+      {
+        "key": "page",
+        "settings": ["page", "button_1", "button_2", "button_3", "button_4"]
+      }
+    ],
+    "scene_triggers": [
+      {
+        "key": "button_pressed",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "location",
+            "options": []
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "location",
+            "type": "string"
+          },
+          {
+            "key": "page",
+            "type": "number"
+          },
+          {
+            "key": "row",
+            "type": "number"
+          },
+          {
+            "key": "column",
+            "type": "number"
+          },
+          {
+            "key": "text",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "button_released",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "location",
+            "options": []
+          },
+          {
+            "key": "press_type",
+            "options": ["short", "long"]
+          }
+        ],
+        "variables": [
+          {
+            "key": "device",
+            "type": "string"
+          },
+          {
+            "key": "location",
+            "type": "string"
+          },
+          {
+            "key": "page",
+            "type": "number"
+          },
+          {
+            "key": "row",
+            "type": "number"
+          },
+          {
+            "key": "column",
+            "type": "number"
+          },
+          {
+            "key": "text",
+            "type": "string"
+          },
+          {
+            "key": "press_type",
+            "type": "string"
+          },
+          {
+            "key": "held_ms",
+            "type": "number"
+          }
+        ]
+      },
+      {
+        "key": "connection_changed",
+        "fields": [
+          {
+            "key": "state",
+            "options": ["lost", "back"]
+          }
+        ],
+        "variables": [
+          {
+            "key": "state",
+            "type": "string"
+          },
+          {
+            "key": "address",
+            "type": "string"
+          },
+          {
+            "key": "version",
+            "type": "string"
+          },
+          {
+            "key": "error",
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "scene_actions": [
+      {
+        "key": "press_button",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "location",
+            "options": []
+          },
+          {
+            "key": "mode",
+            "options": ["press", "down", "up"]
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "key": "set_variable",
+        "fields": [
+          {
+            "key": "name",
+            "options": []
+          },
+          {
+            "key": "value",
+            "options": []
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "key": "read_variable",
+        "fields": [
+          {
+            "key": "name",
+            "options": []
+          }
+        ],
+        "outputs": [
+          {
+            "key": "found",
+            "type": "boolean"
+          },
+          {
+            "key": "value",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "key": "set_button_style",
+        "fields": [
+          {
+            "key": "device",
+            "options": []
+          },
+          {
+            "key": "location",
+            "options": []
+          },
+          {
+            "key": "text",
+            "options": []
+          },
+          {
+            "key": "background",
+            "options": []
+          },
+          {
+            "key": "text_color",
+            "options": []
+          }
+        ],
+        "outputs": []
+      }
+    ]
+  }
+}
